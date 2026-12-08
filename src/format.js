@@ -136,3 +136,9 @@ export function createFormat(preferences = {}, locale = 'en') {
 
     return { number, date, month, time, dateTime, money };
 }
+
+// Today's date on this device ("Y-m-d"). `toISOString()` is UTC, which is already tomorrow
+// in the Americas every evening; forms default to the local day instead.
+export function localToday(now = new Date()) {
+    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}

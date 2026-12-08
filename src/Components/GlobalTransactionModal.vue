@@ -1,5 +1,6 @@
 <script setup>
 import { useI18n } from 'vue-i18n';
+import { localToday } from '@/format';
 import { computed, ref, watch } from 'vue';
 import { useForm } from '@inertiajs/vue3';
 import ModalForm from '@/Components/ModalForm.vue';
@@ -27,7 +28,7 @@ const form = useForm({
     from_account_id: '',
     to_account_id: '',
     amount: '',
-    date: new Date().toISOString().slice(0, 10),
+    date: localToday(),
     time: '',
     description: '',
     notes: '',
@@ -58,7 +59,7 @@ const loadOptions = async () => {
 const resetForm = () => {
     form.reset();
     form.clearErrors();
-    form.date = new Date().toISOString().slice(0, 10);
+    form.date = localToday();
     form.time = new Date().toTimeString().slice(0, 5);
 };
 

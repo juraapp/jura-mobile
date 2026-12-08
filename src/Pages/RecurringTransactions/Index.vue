@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
+import { localToday } from '@/format';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import { useI18n } from 'vue-i18n';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
@@ -46,7 +47,7 @@ const form = useForm({
     amount: '',
     description: '',
     frequency: 'monthly',
-    next_due_date: new Date().toISOString().slice(0, 10),
+    next_due_date: localToday(),
     end_date: '',
 });
 
@@ -56,7 +57,7 @@ const openCreateModal = () => {
     editingRecurring.value = null;
     form.reset();
     form.clearErrors();
-    form.next_due_date = new Date().toISOString().slice(0, 10);
+    form.next_due_date = localToday();
     showModal.value = true;
 };
 

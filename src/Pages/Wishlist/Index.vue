@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
+import { localToday } from '@/format';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
 import { useI18n } from 'vue-i18n';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
@@ -53,7 +54,7 @@ const page = usePage();
 const locale = () => page.props.auth.user?.locale ?? 'en';
 const money = (value, currency) => formatMoney(value, currency, locale());
 const formatDate = (date) => format.date(date);
-const today = new Date().toISOString().slice(0, 10);
+const today = localToday();
 
 const showClosed = ref(false);
 

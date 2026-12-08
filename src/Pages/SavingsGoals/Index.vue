@@ -1,5 +1,6 @@
 <script setup>
 import { ref, watch } from 'vue';
+import { localToday } from '@/format';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import DynamicIcon from '@/Components/DynamicIcon.vue';
@@ -56,7 +57,7 @@ const form = useForm({
 
 const contributionForm = useForm({
     amount: '',
-    date: new Date().toISOString().slice(0, 10),
+    date: localToday(),
 });
 
 const openCreateModal = () => {
@@ -110,7 +111,7 @@ const deleteGoal = () => {
 const openContributionModal = (goal) => {
     contributingGoal.value = goal;
     contributionForm.reset();
-    contributionForm.date = new Date().toISOString().slice(0, 10);
+    contributionForm.date = localToday();
     contributionForm.clearErrors();
     showContributionModal.value = true;
 };

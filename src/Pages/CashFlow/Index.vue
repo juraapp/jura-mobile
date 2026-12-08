@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
+import { localToday } from '@/format';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
 import { useI18n } from 'vue-i18n';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
@@ -59,7 +60,7 @@ const page = usePage();
 const { isDark } = useDarkMode();
 const locale = () => page.props.auth.user?.locale ?? 'en';
 const palette = () => CHART_PALETTE[isDark.value ? 'dark' : 'light'];
-const today = new Date().toISOString().slice(0, 10);
+const today = localToday();
 
 const viewHints = {
     conservative: t('ui.cash_flow.hint_conservative'),

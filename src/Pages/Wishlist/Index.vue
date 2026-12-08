@@ -231,7 +231,7 @@ const undo = (item) => router.post(unpurchase.url(item.id), {}, { preserveScroll
             </div>
         </template>
 
-        <div class="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-5xl space-y-8 px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
             <EmptyState
                 v-if="items.length === 0 && projects.length === 0"
                 icon="flag"

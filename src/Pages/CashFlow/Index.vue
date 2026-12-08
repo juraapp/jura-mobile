@@ -240,7 +240,7 @@ const deleteEvent = () => {
             </div>
         </template>
 
-        <div class="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-6xl space-y-8 px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <SegmentedControl :model-value="view" :options="views" @update:model-value="changeView" />

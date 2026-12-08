@@ -70,7 +70,7 @@ const rowsFor = (currency) => currency.projected.expected.map((row, index) => ({
             <h2 class="text-xl font-semibold leading-tight text-gray-800 dark:text-gray-200">{{ $t('ui.forecast.heading') }}</h2>
         </template>
 
-        <div class="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-6xl space-y-8 px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
             <p class="max-w-3xl text-sm text-gray-500 dark:text-gray-400">
                 {{ $t('ui.forecast.intro_1') }} <strong>{{ $t('ui.forecast.intro_solid') }}</strong> {{ $t('ui.forecast.intro_2') }} <strong>{{ $t('ui.forecast.intro_dashed') }}</strong> {{ $t('ui.forecast.intro_3') }}
                 <Link :href="plannedEventsIndex.url()" class="font-medium text-primary-600 hover:underline dark:text-primary-400">{{ $t('ui.forecast.cash_flow') }}</Link>,

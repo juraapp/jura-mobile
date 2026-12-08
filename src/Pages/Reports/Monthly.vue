@@ -59,7 +59,7 @@ const pdfUrl = computed(() => monthlyPdf.url({ query: { year: props.year, month:
             </div>
         </template>
 
-        <div class="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-5xl space-y-8 px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
             <div v-for="currencySummary in currencies" :key="currencySummary.currency" class="space-y-6">
                 <h3 v-if="currencies.length > 1" class="border-t border-gray-200 pt-6 text-sm font-semibold uppercase tracking-wide text-gray-400 dark:border-gray-700">
                     {{ currencySummary.currency }}

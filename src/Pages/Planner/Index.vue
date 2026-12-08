@@ -226,7 +226,7 @@ const comparisonRows = computed(() => {
             <h2 class="text-xl font-semibold leading-tight text-gray-800 dark:text-gray-200">{{ $t('ui.planner.title') }}</h2>
         </template>
 
-        <div class="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-6xl space-y-8 px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
             <EmptyState
                 v-if="items.length === 0"
                 icon="scale"

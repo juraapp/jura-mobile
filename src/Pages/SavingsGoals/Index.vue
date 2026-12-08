@@ -145,7 +145,7 @@ const formatDate = (date) => format.date(date);
             </div>
         </template>
 
-        <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-5xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
             <EmptyState
                 v-if="goals.length === 0"
                 icon="flag"

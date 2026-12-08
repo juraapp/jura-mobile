@@ -42,7 +42,7 @@ defineEmits(['close']);
             </button>
         </div>
 
-        <div class="max-h-[70vh] overflow-y-auto px-6 py-5">
+        <div class="max-h-[65dvh] overflow-y-auto px-5 py-5 sm:max-h-[70vh] sm:px-6">
             <slot />
         </div>
 

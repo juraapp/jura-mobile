@@ -90,12 +90,16 @@ const isActive = (routeFn) => computed(() => page.url === routeFn.url());
         class="fixed inset-y-0 left-0 z-40 w-64 shrink-0 transform border-r border-gray-200 bg-white transition-transform duration-200 ease-in-out lg:static lg:translate-x-0 dark:border-gray-700 dark:bg-gray-800"
         :class="isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
     >
-        <div class="flex h-16 items-center gap-2 border-b border-gray-200 px-5 dark:border-gray-700">
+        <div class="flex min-h-16 items-center gap-2 border-b border-gray-200 px-5 pt-safe-top dark:border-gray-700">
             <ApplicationLogo class="h-8 w-8 fill-current text-primary-600 dark:text-primary-400" />
             <span class="text-lg font-semibold text-gray-900 dark:text-white">{{ $page.props.appName }}</span>
+            <span class="ms-auto inline-flex items-center gap-1 rounded-full bg-gray-100 px-2 py-0.5 text-[11px] font-medium text-gray-600 dark:bg-gray-700 dark:text-gray-300">
+                <DynamicIcon name="device-phone-mobile" class="h-3.5 w-3.5" />
+                {{ $t('ui.mobile.offline_badge') }}
+            </span>
         </div>
 
-        <nav class="h-[calc(100%-4rem)] space-y-6 overflow-y-auto px-3 py-5">
+        <nav class="h-[calc(100%-4rem-env(safe-area-inset-top))] space-y-6 overflow-y-auto px-3 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-5 lg:pb-5">
             <div v-for="(section, index) in sections" :key="index">
                 <p
                     v-if="section.title"

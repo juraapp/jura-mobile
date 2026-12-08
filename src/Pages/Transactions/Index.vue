@@ -77,6 +77,18 @@ const amountSign = (type) => ({ income: '+', expense: '−' }[type] ?? '');
 
 const formatDate = (date) => format.date(date);
 
+// The phone list groups the page's rows by day (they already come newest first).
+const days = computed(() => {
+    const groups = [];
+    props.transactions.data.forEach((transaction) => {
+        const last = groups[groups.length - 1];
+        if (last && last.date === transaction.date) last.items.push(transaction);
+        else groups.push({ date: transaction.date, items: [transaction] });
+    });
+
+    return groups;
+});
+
 /* ---- bulk selection ---- */
 const bulk = useBulkSelection(() => props.transactions.data);
 watch(() => props.transactions.data, () => bulk.clear());
@@ -190,7 +202,56 @@ const bulkEdit = () => {
                     <DangerButton type="button" @click="confirmingBulkDelete = true">{{ $t('ui.common.delete') }}</DangerButton>
                 </BulkActionBar>
 
-                <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800">
+                <!-- Phone: a list grouped by day; tap a row to edit it. -->
+                <div class="sm:hidden">
+                    <label class="mb-2 flex items-center gap-2 px-1 text-sm text-gray-500 dark:text-gray-400">
+                        <input type="checkbox" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700" :checked="bulk.allOnPageSelected.value" @change="bulk.togglePage()" />
+                        {{ $t('ui.transactions.select_page') }}
+                    </label>
+                    <div v-for="day in days" :key="day.date" class="mb-3">
+                        <p class="px-1 pb-1 text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ formatDate(day.date) }}</p>
+                        <ul class="divide-y divide-gray-100 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:divide-gray-700 dark:border-gray-700 dark:bg-gray-800">
+                            <li
+                                v-for="transaction in day.items"
+                                :key="transaction.id"
+                                class="flex items-center gap-3 px-3 py-3 active:bg-gray-50 dark:active:bg-gray-700/40"
+                                :class="{ 'bg-primary-50/60 dark:bg-primary-500/5': bulk.isSelected(transaction.id) || bulk.allMatching.value }"
+                            >
+                                <input type="checkbox" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700" :aria-label="$t('ui.transactions.select_row', { name: transaction.description || $t('ui.transactions.row_fallback') })" :checked="bulk.isSelected(transaction.id) || bulk.allMatching.value" @change="bulk.toggle(transaction.id)" />
+                                <button type="button" class="flex min-w-0 flex-1 items-center gap-3 text-left" @click="openTransactionModal(transaction.id)">
+                                    <CategoryIcon v-if="transaction.category" :category="transaction.category" size="h-9 w-9" />
+                                    <span v-else class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400">
+                                        <DynamicIcon name="arrows-right-left" class="h-4 w-4" />
+                                    </span>
+                                    <span class="min-w-0 flex-1">
+                                        <span class="block truncate text-sm font-medium text-gray-900 dark:text-white">
+                                            {{ transaction.description || transaction.category?.name || $t('ui.transactions.transfer') }}
+                                        </span>
+                                        <span class="block truncate text-xs text-gray-500 dark:text-gray-400">
+                                            <template v-if="transaction.type === 'transfer_out'">{{ $t('ui.transactions.transfer_out') }}<template v-if="transaction.counterpartAccount"> &rarr; {{ transaction.counterpartAccount }}</template></template>
+                                            <template v-else-if="transaction.type === 'transfer_in'">{{ $t('ui.transactions.transfer_in') }}<template v-if="transaction.counterpartAccount"> &larr; {{ transaction.counterpartAccount }}</template></template>
+                                            <template v-else>{{ transaction.category?.name }} · {{ transaction.account.name }}</template>
+                                            <template v-if="transaction.time"> · {{ format.time(transaction.time) }}</template>
+                                        </span>
+                                    </span>
+                                    <span class="shrink-0 text-right text-sm font-semibold tabular-nums" :class="amountClass(transaction.type)">
+                                        {{ amountSign(transaction.type) }}<Money :amount="transaction.amount" :currency="transaction.account.currency" />
+                                    </span>
+                                </button>
+                                <button
+                                    type="button"
+                                    class="shrink-0 rounded-lg p-1.5 text-gray-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-500/10"
+                                    :aria-label="$t('ui.common.delete')"
+                                    @click="confirmDelete(transaction)"
+                                >
+                                    <DynamicIcon name="trash" class="h-4 w-4" />
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="hidden overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm sm:block dark:border-gray-700 dark:bg-gray-800">
                     <div class="overflow-x-auto">
                         <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
                             <thead class="bg-gray-50 dark:bg-gray-900/40">

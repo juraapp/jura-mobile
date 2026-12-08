@@ -12,8 +12,11 @@ type Messages = Record<string, unknown>;
 /** Jura's strings plus the phone-only ones under ui.mobile. */
 function withMobile(base: Messages, extra: Messages): Messages {
     const ui = (base.ui ?? {}) as Messages;
+    const shell = (ui.shell ?? {}) as Messages;
+    // "Export my data" (a placeholder on the web) is the backup page on the phone.
+    const nav = { ...((shell.nav ?? {}) as Messages), export_data: (extra.backup as Messages).title };
 
-    return { ...base, ui: { ...ui, mobile: extra } };
+    return { ...base, ui: { ...ui, shell: { ...shell, nav }, mobile: extra } };
 }
 
 const catalogs: Record<string, Messages> = {

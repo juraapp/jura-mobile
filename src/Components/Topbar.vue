@@ -22,10 +22,10 @@ const initial = ref(page.props.auth.user.name.charAt(0).toUpperCase());
 </script>
 
 <template>
-    <header class="sticky top-0 z-20 flex h-16 items-center gap-4 border-b border-gray-200 bg-white/80 px-4 backdrop-blur sm:px-6 dark:border-gray-700 dark:bg-gray-800/80">
+    <header class="sticky top-0 z-20 flex min-h-14 items-center gap-2 border-b border-gray-200 bg-white/80 px-3 pt-safe-top backdrop-blur sm:min-h-16 sm:gap-4 sm:px-6 dark:border-gray-700 dark:bg-gray-800/80">
         <button
             type="button"
-            class="rounded-lg p-2 text-gray-500 hover:bg-gray-100 lg:hidden dark:text-gray-400 dark:hover:bg-gray-700"
+            class="hidden rounded-lg p-2 text-gray-500 hover:bg-gray-100 sm:block lg:hidden dark:text-gray-400 dark:hover:bg-gray-700"
             @click="toggleSidebar"
         >
             <DynamicIcon name="bars-3" class="h-6 w-6" />
@@ -34,10 +34,10 @@ const initial = ref(page.props.auth.user.name.charAt(0).toUpperCase());
 
         <NetWorthBadge />
 
-        <div class="ms-auto flex items-center gap-2">
+        <div class="ms-auto flex items-center gap-1 sm:gap-2">
             <button
                 type="button"
-                class="inline-flex items-center gap-1.5 rounded-lg bg-primary-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-primary-700 focus:outline-none focus:ring-4 focus:ring-primary-300 dark:focus:ring-primary-800"
+                class="hidden items-center gap-1.5 rounded-lg bg-primary-600 px-3 py-2 sm:inline-flex text-sm font-medium text-white shadow-sm hover:bg-primary-700 focus:outline-none focus:ring-4 focus:ring-primary-300 dark:focus:ring-primary-800"
                 @click="openTransactionModal(null, 'expense')"
             >
                 <DynamicIcon name="plus" class="h-4 w-4" />

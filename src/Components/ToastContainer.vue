@@ -31,7 +31,7 @@ watch(
 </script>
 
 <template>
-    <div class="fixed bottom-4 right-4 z-50 flex w-full max-w-xs flex-col gap-3">
+    <div class="fixed inset-x-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-50 flex flex-col gap-3 sm:inset-x-auto sm:right-4 sm:w-full sm:max-w-xs lg:bottom-4">
         <TransitionGroup
             enter-active-class="transition ease-out duration-300"
             enter-from-class="opacity-0 translate-y-2"

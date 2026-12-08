@@ -1,0 +1,88 @@
+{
+    "en": {
+        "nav": {
+            "home": "Home",
+            "transactions": "Activity",
+            "add": "Add",
+            "buckets": "Buckets",
+            "menu": "More"
+        },
+        "offline_badge": "On this device",
+        "backup": {
+            "title": "Backup & export",
+            "intro": "Jura keeps all of your data on this device and works without a connection. Nothing is sent anywhere, so keep a backup somewhere safe (cloud drive, email to yourself, a computer).",
+            "summary": "This device holds {accounts} accounts, {transactions} transactions, {buckets} buckets, {planned} planned events and {wishlist} wish-list items.",
+            "last_backup": "Last backup: {date}",
+            "never": "You have not made a backup yet.",
+            "download": "Save a full backup",
+            "download_hint": "One file with everything (all profiles on this device). Use it to restore Jura on this or another phone.",
+            "transactions_csv": "Export transactions (CSV)",
+            "transactions_csv_hint": "Every transaction, for a spreadsheet. The file can be imported back with Import CSV.",
+            "restore": "Restore a backup",
+            "restore_hint": "Replaces everything on this device with the backup. You will sign in again with the password used in the backup.",
+            "restore_confirm": "Restore this backup? Everything currently on this device will be replaced.",
+            "choose_file": "Choose a Jura backup file.",
+            "invalid_file": "That file is not a Jura backup.",
+            "restore_failed": "The backup could not be restored. Your data was not changed.",
+            "restoring": "Restoring…"
+        },
+        "forgot": {
+            "text": "Jura keeps your data only on this device, so there is no email to reset your password. If you cannot remember it, you can erase this profile and its data, then register again (and restore a backup if you have one).",
+            "confirm": "I understand this permanently erases this profile's data on this device.",
+            "button": "Erase profile and start again"
+        },
+        "saved_to": "Saved {file}",
+        "share_failed": "Could not save the file.",
+        "lock": {
+            "title": "Welcome back"
+        },
+        "sample": {
+            "button": "Explore with sample data",
+            "hint": "Adds example accounts, transactions, plans, buckets and a wish list so you can try everything. You can delete them later.",
+            "loaded": "Sample data added."
+        }
+    },
+    "es": {
+        "nav": {
+            "home": "Inicio",
+            "transactions": "Movimientos",
+            "add": "Agregar",
+            "buckets": "Bolsillos",
+            "menu": "Más"
+        },
+        "offline_badge": "En este dispositivo",
+        "backup": {
+            "title": "Copia de seguridad y exportación",
+            "intro": "Jura guarda todos tus datos en este dispositivo y funciona sin conexión. Nada se envía a ningún lado, así que guarda una copia de seguridad en un lugar seguro (nube, correo a ti mismo, un computador).",
+            "summary": "Este dispositivo tiene {accounts} cuentas, {transactions} movimientos, {buckets} bolsillos, {planned} eventos planeados y {wishlist} elementos en la lista de deseos.",
+            "last_backup": "Última copia: {date}",
+            "never": "Aún no has hecho una copia de seguridad.",
+            "download": "Guardar copia completa",
+            "download_hint": "Un archivo con todo (todos los perfiles de este dispositivo). Úsalo para restaurar Jura en este u otro teléfono.",
+            "transactions_csv": "Exportar movimientos (CSV)",
+            "transactions_csv_hint": "Todos los movimientos, para una hoja de cálculo. El archivo se puede volver a importar con Importar CSV.",
+            "restore": "Restaurar una copia",
+            "restore_hint": "Reemplaza todo lo que hay en este dispositivo por la copia. Volverás a iniciar sesión con la contraseña de la copia.",
+            "restore_confirm": "¿Restaurar esta copia? Todo lo que hay ahora en este dispositivo será reemplazado.",
+            "choose_file": "Elige un archivo de copia de Jura.",
+            "invalid_file": "Ese archivo no es una copia de Jura.",
+            "restore_failed": "No se pudo restaurar la copia. Tus datos no cambiaron.",
+            "restoring": "Restaurando…"
+        },
+        "forgot": {
+            "text": "Jura guarda tus datos solo en este dispositivo, así que no hay correo para restablecer la contraseña. Si no la recuerdas, puedes borrar este perfil y sus datos y registrarte de nuevo (y restaurar una copia si tienes una).",
+            "confirm": "Entiendo que esto borra para siempre los datos de este perfil en este dispositivo.",
+            "button": "Borrar perfil y empezar de nuevo"
+        },
+        "saved_to": "Se guardó {file}",
+        "share_failed": "No se pudo guardar el archivo.",
+        "lock": {
+            "title": "Bienvenido de nuevo"
+        },
+        "sample": {
+            "button": "Explorar con datos de ejemplo",
+            "hint": "Agrega cuentas, movimientos, planes, bolsillos y una lista de deseos de ejemplo para que pruebes todo. Puedes borrarlos después.",
+            "loaded": "Se agregaron los datos de ejemplo."
+        }
+    }
+}

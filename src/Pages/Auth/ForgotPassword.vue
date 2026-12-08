@@ -1,12 +1,16 @@
 <script setup>
 import GuestLayout from '@/Layouts/GuestLayout.vue';
+import Checkbox from '@/Components/Checkbox.vue';
+import DangerButton from '@/Components/DangerButton.vue';
 import InputError from '@/Components/InputError.vue';
 import InputLabel from '@/Components/InputLabel.vue';
-import PrimaryButton from '@/Components/PrimaryButton.vue';
 import TextInput from '@/Components/TextInput.vue';
 import { email } from '@/routes/password';
-import { Head, useForm } from '@inertiajs/vue3';
+import { login } from '@/routes';
+import { Head, Link, useForm } from '@inertiajs/vue3';
 
+// Jura on a phone has no mail server, so a forgotten password cannot be reset by email:
+// the profile can be erased (and a backup restored afterwards) instead.
 defineProps({
     status: {
         type: String,
@@ -15,6 +19,7 @@ defineProps({
 
 const form = useForm({
     email: '',
+    confirm: false,
 });
 
 const submit = () => {
@@ -27,7 +32,7 @@ const submit = () => {
         <Head :title="$t('ui.auth.forgot.title')" />
 
         <div class="mb-4 text-sm text-gray-600 dark:text-gray-400">
-            {{ $t('ui.auth.forgot.text') }}
+            {{ $t('ui.mobile.forgot.text') }}
         </div>
 
         <div
@@ -47,20 +52,25 @@ const submit = () => {
                     class="mt-1 block w-full"
                     v-model="form.email"
                     required
-                    autofocus
                     autocomplete="username"
                 />
 
                 <InputError class="mt-2" :message="form.errors.email" />
             </div>
 
-            <div class="mt-4 flex items-center justify-end">
-                <PrimaryButton
-                    :class="{ 'opacity-25': form.processing }"
-                    :disabled="form.processing"
-                >
-                    {{ $t('ui.auth.forgot.button') }}
-                </PrimaryButton>
+            <label class="mt-4 flex items-start gap-2">
+                <Checkbox name="confirm" v-model:checked="form.confirm" class="mt-0.5" />
+                <span class="text-sm text-gray-600 dark:text-gray-400">{{ $t('ui.mobile.forgot.confirm') }}</span>
+            </label>
+            <InputError class="mt-2" :message="form.errors.confirm" />
+
+            <div class="mt-6 flex items-center justify-between gap-4">
+                <Link :href="login()" class="text-sm text-gray-600 underline hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100">
+                    {{ $t('ui.auth.login.title') }}
+                </Link>
+                <DangerButton :class="{ 'opacity-25': form.processing }" :disabled="form.processing || !form.confirm">
+                    {{ $t('ui.mobile.forgot.button') }}
+                </DangerButton>
             </div>
         </form>
     </GuestLayout>

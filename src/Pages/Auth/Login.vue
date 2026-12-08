@@ -7,6 +7,7 @@ import PrimaryButton from '@/Components/PrimaryButton.vue';
 import TextInput from '@/Components/TextInput.vue';
 import { store } from '@/actions/App/Modules/Identity/Http/Controllers/Auth/AuthenticatedSessionController';
 import { request } from '@/routes/password';
+import { register } from '@/routes';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 
 defineProps({
@@ -21,7 +22,7 @@ defineProps({
 const form = useForm({
     email: '',
     password: '',
-    remember: false,
+    remember: true,
 });
 
 const submit = () => {
@@ -80,7 +81,13 @@ const submit = () => {
                 </label>
             </div>
 
-            <div class="mt-4 flex items-center justify-end">
+            <div class="mt-4 flex flex-wrap items-center justify-end gap-y-3">
+                <Link
+                    :href="register()"
+                    class="me-auto rounded-md text-sm text-gray-600 underline hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
+                >
+                    {{ $t('ui.auth.register.title') }}
+                </Link>
                 <Link
                     v-if="canResetPassword"
                     :href="request()"

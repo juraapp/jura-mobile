@@ -124,11 +124,12 @@ export const identityHandlers: Record<string, Handler> = {
         return redirect('/dashboard');
     },
 
-    'App/Modules/Identity/Http/Controllers/Auth/AuthenticatedSessionController@create': () => inertia('Auth/Login', {
+    // On a fresh install there is nobody to log in yet: start with registration.
+    'App/Modules/Identity/Http/Controllers/Auth/AuthenticatedSessionController@create': () => (!hasAnyUser() ? redirect('/register') : inertia('Auth/Login', {
         canResetPassword: true,
         status: null,
         canRegister: true,
-    }),
+    })),
 
     'App/Modules/Identity/Http/Controllers/Auth/AuthenticatedSessionController@store': (request) => {
         const data = validate(request.input, { email: ['required', 'string', 'email'], password: ['required', 'string'] });

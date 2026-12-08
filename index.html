@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="theme-color" content="#2563eb" />
+        <meta name="color-scheme" content="light dark" />
+        <meta name="format-detection" content="telephone=no" />
+        <title>Jura</title>
+        <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+
+        <!-- Avoids a theme flash before Vue takes over (same rule as the web app). -->
+        <script>
+            if (localStorage.getItem('dark-mode') === 'true' ||
+                (localStorage.getItem('dark-mode') === null && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+        </script>
+    </head>
+    <body class="font-sans antialiased">
+        <div id="app"></div>
+        <script type="module" src="/src/app.js"></script>
+    </body>
+</html>

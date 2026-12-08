@@ -1,0 +1,53 @@
+{
+    "name": "jura-mobile",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "description": "Jura on your phone: the full personal finance app, running entirely on-device and offline.",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "generate:routes": "node scripts/generate-routes.mjs",
+        "generate:lang": "node scripts/generate-lang.mjs",
+        "cap:sync": "npm run build && cap sync",
+        "android": "npm run build && cap sync android && cap open android",
+        "ios": "npm run build && cap sync ios && cap open ios"
+    },
+    "dependencies": {
+        "@capacitor/android": "^9.1.1",
+        "@capacitor/app": "^9.0.2",
+        "@capacitor/core": "^9.1.1",
+        "@capacitor/filesystem": "^9.0.0",
+        "@capacitor/haptics": "^9.0.0",
+        "@capacitor/ios": "^9.1.1",
+        "@capacitor/local-notifications": "^9.0.0",
+        "@capacitor/share": "^9.0.2",
+        "@capacitor/splash-screen": "^9.0.2",
+        "@capacitor/status-bar": "^9.0.2",
+        "@fontsource/roboto": "^5.3.1",
+        "@inertiajs/vue3": "^3.11.0",
+        "apexcharts": "^6.10.0",
+        "bcryptjs": "^3.0.3",
+        "flowbite": "^4.0.2",
+        "jspdf": "^4.2.1",
+        "jspdf-autotable": "^5.0.9",
+        "sql.js": "^1.17.0",
+        "vue": "^3.5.43",
+        "vue-i18n": "^11.4.12",
+        "vue3-apexcharts": "^1.11.1"
+    },
+    "devDependencies": {
+        "@capacitor/cli": "^9.1.1",
+        "@tailwindcss/forms": "^0.5.11",
+        "@vitejs/plugin-vue": "^6.0.9",
+        "autoprefixer": "^10.6.1",
+        "postcss": "^8.5.28",
+        "tailwindcss": "^3.4.19",
+        "typescript": "^5.9.3",
+        "vite": "^8.3.0",
+        "vitest": "4.1.12"
+    }
+}

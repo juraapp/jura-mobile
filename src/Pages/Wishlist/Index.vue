@@ -48,8 +48,6 @@ const props = defineProps({
     projectKinds: { type: Array, required: true },
 });
 
-const bulk = useBulkSelection(() => groups.value.flatMap((group) => group.items));
-watch(() => groups.value.flatMap((group) => group.items), () => bulk.clear());
 
 const page = usePage();
 const locale = () => page.props.auth.user?.locale ?? 'en';
@@ -73,6 +71,10 @@ const groups = computed(() => {
 
     return result.filter((group) => group.items.length || group.project);
 });
+
+// Declared after `groups`: the watcher reads it straight away.
+const bulk = useBulkSelection(() => groups.value.flatMap((group) => group.items));
+watch(() => groups.value.flatMap((group) => group.items), () => bulk.clear());
 
 const totalsByCurrency = (items) => {
     const totals = {};

@@ -15,7 +15,7 @@ export default defineConfig({
         chunkSizeWarningLimit: 2000,
     },
     optimizeDeps: {
-        exclude: ['sql.js'],
+        include: ['sql.js'],
     },
     test: {
         environment: 'node',

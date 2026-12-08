@@ -94,6 +94,9 @@ function table(doc: jsPDF, y: number, head: string[], body: string[][]): number 
         styles: { fontSize: 10, textColor: TEXT as unknown as [number, number, number], cellPadding: 5 },
         headStyles: { fontSize: 9, textColor: GRAY as unknown as [number, number, number], fontStyle: 'bold' },
         columnStyles: Object.fromEntries(head.map((_, index) => [index, { halign: index === 0 ? 'left' : 'right' }])),
+        didParseCell: (data) => {
+            data.cell.styles.halign = data.column.index === 0 ? 'left' : 'right';
+        },
         didDrawCell: (data) => {
             doc.setDrawColor(243, 244, 246);
             doc.line(data.cell.x, data.cell.y + data.cell.height, data.cell.x + data.cell.width, data.cell.y + data.cell.height);

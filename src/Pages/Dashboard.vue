@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import DynamicIcon from '@/Components/DynamicIcon.vue';
 import EmptyState from '@/Components/EmptyState.vue';
+import { sample as sampleData } from '@/routes/data-export';
 import StatCard from '@/Components/StatCard.vue';
 import BadgeVariation from '@/Components/BadgeVariation.vue';
 import Money from '@/Components/Money.vue';
@@ -128,6 +129,16 @@ const netWorthEvolutionOptions = (currency) => ({
                     >
                         <DynamicIcon name="plus" class="h-4 w-4" />
                         {{ $t('ui.dashboard.create_account') }}
+                    </Link>
+                    <!-- Phone only: try everything with example data. -->
+                    <Link
+                        :href="sampleData.url()"
+                        method="post"
+                        as="button"
+                        class="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
+                    >
+                        <DynamicIcon name="sparkles" class="h-4 w-4" />
+                        {{ $t('ui.mobile.sample.button') }}
                     </Link>
                 </template>
             </EmptyState>

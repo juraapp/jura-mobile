@@ -1,0 +1,26 @@
+{
+    "appId": "app.jura.mobile",
+    "appName": "Jura",
+    "webDir": "dist",
+    "android": {
+        "allowMixedContent": false,
+        "captureInput": true
+    },
+    "ios": {
+        "contentInset": "never",
+        "scrollEnabled": false
+    },
+    "plugins": {
+        "SplashScreen": {
+            "launchAutoHide": false,
+            "backgroundColor": "#2563eb",
+            "showSpinner": false
+        },
+        "LocalNotifications": {
+            "iconColor": "#2563eb"
+        },
+        "StatusBar": {
+            "overlaysWebView": true
+        }
+    }
+}

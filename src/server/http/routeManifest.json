@@ -1,0 +1,1176 @@
+[
+    {
+        "method": "get",
+        "uri": "/",
+        "action": "closure",
+        "middleware": []
+    },
+    {
+        "method": "get",
+        "uri": "/dashboard",
+        "name": "dashboard",
+        "action": "App/Modules/Reporting/Http/Controllers/DashboardController@index",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/profile",
+        "name": "profile.edit",
+        "action": "App/Modules/Identity/Http/Controllers/ProfileController@edit",
+        "middleware": [
+            "auth"
+        ]
+    },
+    {
+        "method": "patch",
+        "uri": "/profile",
+        "name": "profile.update",
+        "action": "App/Modules/Identity/Http/Controllers/ProfileController@update",
+        "middleware": [
+            "auth"
+        ]
+    },
+    {
+        "method": "delete",
+        "uri": "/profile",
+        "name": "profile.destroy",
+        "action": "App/Modules/Identity/Http/Controllers/ProfileController@destroy",
+        "middleware": [
+            "auth"
+        ]
+    },
+    {
+        "method": "patch",
+        "uri": "/notifications/{notification}/read",
+        "name": "notifications.read",
+        "action": "App/Modules/Notifications/Http/Controllers/NotificationController@markAsRead",
+        "middleware": [
+            "auth"
+        ]
+    },
+    {
+        "method": "patch",
+        "uri": "/notifications/read-all",
+        "name": "notifications.read-all",
+        "action": "App/Modules/Notifications/Http/Controllers/NotificationController@markAllAsRead",
+        "middleware": [
+            "auth"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/finances/transactions",
+        "name": "transactions.index",
+        "action": "App/Modules/Ledger/Http/Controllers/TransactionController@index",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/finances/transactions",
+        "name": "transactions.store",
+        "action": "App/Modules/Ledger/Http/Controllers/TransactionController@store",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/finances/transactions/bulk-delete",
+        "name": "transactions.bulk-delete",
+        "action": "App/Modules/Ledger/Http/Controllers/TransactionController@bulkDestroy",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/finances/transactions/bulk-restore",
+        "name": "transactions.bulk-restore",
+        "action": "App/Modules/Ledger/Http/Controllers/TransactionController@bulkRestore",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/finances/transactions/bulk-update",
+        "name": "transactions.bulk-update",
+        "action": "App/Modules/Ledger/Http/Controllers/TransactionController@bulkUpdate",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/finances/transactions/form-options",
+        "name": "transactions.form-options",
+        "action": "App/Modules/Ledger/Http/Controllers/TransactionController@formOptions",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/finances/transactions/{transaction}/edit-data",
+        "name": "transactions.edit-data",
+        "action": "App/Modules/Ledger/Http/Controllers/TransactionController@editData",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "patch",
+        "uri": "/finances/transactions/{transaction}",
+        "name": "transactions.update",
+        "action": "App/Modules/Ledger/Http/Controllers/TransactionController@update",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "delete",
+        "uri": "/finances/transactions/{transaction}",
+        "name": "transactions.destroy",
+        "action": "App/Modules/Ledger/Http/Controllers/TransactionController@destroy",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/finances/transactions/import",
+        "name": "transactions.import",
+        "action": "App/Modules/Ledger/Http/Controllers/TransactionImportController@create",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/finances/transactions/import/parse",
+        "name": "transactions.import.parse",
+        "action": "App/Modules/Ledger/Http/Controllers/TransactionImportController@parse",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/finances/transactions/import",
+        "name": "transactions.import.store",
+        "action": "App/Modules/Ledger/Http/Controllers/TransactionImportController@store",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/finances/transactions/import/template",
+        "name": "transactions.import.template",
+        "action": "App/Modules/Ledger/Http/Controllers/TransactionImportTemplateController@__invoke",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/finances/incomes",
+        "name": "incomes.index",
+        "action": "App/Modules/Ledger/Http/Controllers/TransactionController@index",
+        "defaults": {
+            "type": "income"
+        },
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/finances/expenses",
+        "name": "expenses.index",
+        "action": "App/Modules/Ledger/Http/Controllers/TransactionController@index",
+        "defaults": {
+            "type": "expense"
+        },
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/finances/transfers",
+        "name": "transfers.index",
+        "action": "App/Modules/Ledger/Http/Controllers/TransactionController@index",
+        "defaults": {
+            "type": "transfer"
+        },
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/accounts",
+        "name": "accounts.index",
+        "action": "App/Modules/Ledger/Http/Controllers/AccountController@index",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/accounts",
+        "name": "accounts.store",
+        "action": "App/Modules/Ledger/Http/Controllers/AccountController@store",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "patch",
+        "uri": "/accounts/{account}",
+        "name": "accounts.update",
+        "action": "App/Modules/Ledger/Http/Controllers/AccountController@update",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "delete",
+        "uri": "/accounts/{account}",
+        "name": "accounts.destroy",
+        "action": "App/Modules/Ledger/Http/Controllers/AccountController@destroy",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/planning/goals",
+        "name": "savings-goals.index",
+        "action": "App/Modules/Planning/Http/Controllers/SavingsGoalController@index",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/goals",
+        "name": "savings-goals.store",
+        "action": "App/Modules/Planning/Http/Controllers/SavingsGoalController@store",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "patch",
+        "uri": "/planning/goals/{savingsGoal}",
+        "name": "savings-goals.update",
+        "action": "App/Modules/Planning/Http/Controllers/SavingsGoalController@update",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "delete",
+        "uri": "/planning/goals/{savingsGoal}",
+        "name": "savings-goals.destroy",
+        "action": "App/Modules/Planning/Http/Controllers/SavingsGoalController@destroy",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/goals/bulk-delete",
+        "name": "savings-goals.bulk-delete",
+        "action": "App/Modules/Planning/Http/Controllers/SavingsGoalController@bulkDestroy",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/goals/{id}/restore",
+        "name": "savings-goals.restore",
+        "action": "App/Modules/Planning/Http/Controllers/SavingsGoalController@restore",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "delete",
+        "uri": "/planning/goals/{id}/force",
+        "name": "savings-goals.force-destroy",
+        "action": "App/Modules/Planning/Http/Controllers/SavingsGoalController@forceDestroy",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/goals/{savingsGoal}/contributions",
+        "name": "savings-goals.contribute",
+        "action": "App/Modules/Planning/Http/Controllers/SavingsGoalController@contribute",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/planning/budgets",
+        "action": "redirect:/planning/buckets",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/planning/buckets",
+        "name": "buckets.index",
+        "action": "App/Modules/Planning/Http/Controllers/BucketController@index",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/buckets",
+        "name": "buckets.store",
+        "action": "App/Modules/Planning/Http/Controllers/BucketController@store",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "patch",
+        "uri": "/planning/buckets/{bucket}",
+        "name": "buckets.update",
+        "action": "App/Modules/Planning/Http/Controllers/BucketController@update",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "delete",
+        "uri": "/planning/buckets/{bucket}",
+        "name": "buckets.destroy",
+        "action": "App/Modules/Planning/Http/Controllers/BucketController@destroy",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/buckets/bulk-delete",
+        "name": "buckets.bulk-delete",
+        "action": "App/Modules/Planning/Http/Controllers/BucketController@bulkDestroy",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/buckets/{bucket}/move",
+        "name": "buckets.move",
+        "action": "App/Modules/Planning/Http/Controllers/BucketController@move",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/planning/buckets/{bucket}/history",
+        "name": "buckets.history",
+        "action": "App/Modules/Planning/Http/Controllers/BucketController@history",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/buckets/{bucket}/cycle-limit",
+        "name": "buckets.cycle-limit",
+        "action": "App/Modules/Planning/Http/Controllers/BucketController@cycleLimit",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/buckets/{bucket}/complete",
+        "name": "buckets.complete",
+        "action": "App/Modules/Planning/Http/Controllers/BucketController@complete",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/buckets/{bucket}/reopen",
+        "name": "buckets.reopen",
+        "action": "App/Modules/Planning/Http/Controllers/BucketController@reopen",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/buckets/{bucket}/reset",
+        "name": "buckets.reset",
+        "action": "App/Modules/Planning/Http/Controllers/BucketController@reset",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/planning/buckets/{bucket}/allocations",
+        "name": "buckets.allocations",
+        "action": "App/Modules/Planning/Http/Controllers/BucketController@allocations",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "delete",
+        "uri": "/planning/buckets/{bucket}/allocations/{allocation}",
+        "name": "buckets.allocations.destroy",
+        "action": "App/Modules/Planning/Http/Controllers/BucketController@destroyAllocation",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/buckets/{bucket}/adjust",
+        "name": "buckets.adjust",
+        "action": "App/Modules/Planning/Http/Controllers/BucketController@adjust",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/planning/wishlist",
+        "name": "wishlist.index",
+        "action": "App/Modules/Planning/Http/Controllers/WishlistItemController@index",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/wishlist",
+        "name": "wishlist.store",
+        "action": "App/Modules/Planning/Http/Controllers/WishlistItemController@store",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/wishlist/projects",
+        "name": "projects.store",
+        "action": "App/Modules/Planning/Http/Controllers/ProjectController@store",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "patch",
+        "uri": "/planning/wishlist/projects/{project}",
+        "name": "projects.update",
+        "action": "App/Modules/Planning/Http/Controllers/ProjectController@update",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "delete",
+        "uri": "/planning/wishlist/projects/{project}",
+        "name": "projects.destroy",
+        "action": "App/Modules/Planning/Http/Controllers/ProjectController@destroy",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "patch",
+        "uri": "/planning/wishlist/{wishlistItem}",
+        "name": "wishlist.update",
+        "action": "App/Modules/Planning/Http/Controllers/WishlistItemController@update",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "delete",
+        "uri": "/planning/wishlist/{wishlistItem}",
+        "name": "wishlist.destroy",
+        "action": "App/Modules/Planning/Http/Controllers/WishlistItemController@destroy",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/wishlist/bulk-delete",
+        "name": "wishlist.bulk-delete",
+        "action": "App/Modules/Planning/Http/Controllers/WishlistItemController@bulkDestroy",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/wishlist/{wishlistItem}/purchase",
+        "name": "wishlist.purchase",
+        "action": "App/Modules/Planning/Http/Controllers/WishlistItemController@purchase",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/wishlist/{wishlistItem}/unpurchase",
+        "name": "wishlist.unpurchase",
+        "action": "App/Modules/Planning/Http/Controllers/WishlistItemController@unpurchase",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/planning/planner",
+        "name": "planner.index",
+        "action": "App/Modules/Planning/Http/Controllers/PlannerController@index",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/planner",
+        "name": "planner.store",
+        "action": "App/Modules/Planning/Http/Controllers/PlannerController@store",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/planner/suggest",
+        "name": "planner.suggest",
+        "action": "App/Modules/Planning/Http/Controllers/PlannerController@suggest",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/planner/simulate",
+        "name": "planner.simulate",
+        "action": "App/Modules/Planning/Http/Controllers/PlannerController@simulate",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "delete",
+        "uri": "/planning/planner/{scenario}",
+        "name": "planner.destroy",
+        "action": "App/Modules/Planning/Http/Controllers/PlannerController@destroy",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/planning/cash-flow",
+        "name": "planned-events.index",
+        "action": "App/Modules/Planning/Http/Controllers/PlannedEventController@index",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/cash-flow",
+        "name": "planned-events.store",
+        "action": "App/Modules/Planning/Http/Controllers/PlannedEventController@store",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "patch",
+        "uri": "/planning/cash-flow/{plannedEvent}",
+        "name": "planned-events.update",
+        "action": "App/Modules/Planning/Http/Controllers/PlannedEventController@update",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "delete",
+        "uri": "/planning/cash-flow/{plannedEvent}",
+        "name": "planned-events.destroy",
+        "action": "App/Modules/Planning/Http/Controllers/PlannedEventController@destroy",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/cash-flow/bulk-delete",
+        "name": "planned-events.bulk-delete",
+        "action": "App/Modules/Planning/Http/Controllers/PlannedEventController@bulkDestroy",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/cash-flow/{plannedEvent}/realize",
+        "name": "planned-events.realize",
+        "action": "App/Modules/Planning/Http/Controllers/PlannedEventController@realize",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/cash-flow/{plannedEvent}/skip",
+        "name": "planned-events.skip",
+        "action": "App/Modules/Planning/Http/Controllers/PlannedEventController@skip",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/cash-flow/{plannedEvent}/reopen",
+        "name": "planned-events.reopen",
+        "action": "App/Modules/Planning/Http/Controllers/PlannedEventController@reopen",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/cash-flow/{plannedEvent}/link",
+        "name": "planned-events.link",
+        "action": "App/Modules/Planning/Http/Controllers/PlannedEventController@link",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/planning/recurring",
+        "name": "recurring-transactions.index",
+        "action": "App/Modules/Planning/Http/Controllers/RecurringTransactionController@index",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/recurring",
+        "name": "recurring-transactions.store",
+        "action": "App/Modules/Planning/Http/Controllers/RecurringTransactionController@store",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "patch",
+        "uri": "/planning/recurring/{recurringTransaction}",
+        "name": "recurring-transactions.update",
+        "action": "App/Modules/Planning/Http/Controllers/RecurringTransactionController@update",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/planning/recurring/bulk-delete",
+        "name": "recurring-transactions.bulk-delete",
+        "action": "App/Modules/Planning/Http/Controllers/RecurringTransactionController@bulkDestroy",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "patch",
+        "uri": "/planning/recurring/{recurringTransaction}/toggle",
+        "name": "recurring-transactions.toggle",
+        "action": "App/Modules/Planning/Http/Controllers/RecurringTransactionController@toggleActive",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "delete",
+        "uri": "/planning/recurring/{recurringTransaction}",
+        "name": "recurring-transactions.destroy",
+        "action": "App/Modules/Planning/Http/Controllers/RecurringTransactionController@destroy",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/reports/monthly",
+        "name": "reports.monthly",
+        "action": "App/Modules/Reporting/Http/Controllers/ReportController@monthly",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/reports/monthly/pdf",
+        "name": "reports.monthly.pdf",
+        "action": "App/Modules/Reporting/Http/Controllers/Reports/MonthlyReportPdfController@__invoke",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/reports/annual",
+        "name": "reports.annual",
+        "action": "App/Modules/Reporting/Http/Controllers/ReportController@annual",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/reports/annual/pdf",
+        "name": "reports.annual.pdf",
+        "action": "App/Modules/Reporting/Http/Controllers/Reports/AnnualReportPdfController@__invoke",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/reports/forecast",
+        "name": "reports.forecast",
+        "action": "App/Modules/Reporting/Http/Controllers/Reports/ForecastReportController@__invoke",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/reports/buckets",
+        "name": "reports.buckets",
+        "action": "App/Modules/Reporting/Http/Controllers/Reports/BucketsReportController@__invoke",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/reports/projects",
+        "name": "reports.projects",
+        "action": "App/Modules/Reporting/Http/Controllers/Reports/ProjectsReportController@__invoke",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/reports/custom",
+        "name": "reports.custom",
+        "action": "App/Modules/Reporting/Http/Controllers/ReportController@custom",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/reports/custom/csv",
+        "name": "reports.custom.csv",
+        "action": "App/Modules/Reporting/Http/Controllers/Reports/CustomReportCsvController@__invoke",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/settings/categories",
+        "name": "categories.index",
+        "action": "App/Modules/Ledger/Http/Controllers/CategoryController@index",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/settings/categories",
+        "name": "categories.store",
+        "action": "App/Modules/Ledger/Http/Controllers/CategoryController@store",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "patch",
+        "uri": "/settings/categories/{category}",
+        "name": "categories.update",
+        "action": "App/Modules/Ledger/Http/Controllers/CategoryController@update",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/settings/categories/bulk-delete",
+        "name": "categories.bulk-delete",
+        "action": "App/Modules/Ledger/Http/Controllers/CategoryController@bulkDestroy",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "delete",
+        "uri": "/settings/categories/{category}",
+        "name": "categories.destroy",
+        "action": "App/Modules/Ledger/Http/Controllers/CategoryController@destroy",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/settings/trash",
+        "name": "trash.index",
+        "action": "App/Modules/Ledger/Http/Controllers/TrashController@index",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/settings/trash/transactions/{id}/restore",
+        "name": "trash.transactions.restore",
+        "action": "App/Modules/Ledger/Http/Controllers/TrashController@restoreTransaction",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "delete",
+        "uri": "/settings/trash/transactions/{id}",
+        "name": "trash.transactions.purge",
+        "action": "App/Modules/Ledger/Http/Controllers/TrashController@purgeTransaction",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/settings/trash/accounts/{id}/restore",
+        "name": "trash.accounts.restore",
+        "action": "App/Modules/Ledger/Http/Controllers/TrashController@restoreAccount",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "delete",
+        "uri": "/settings/trash/accounts/{id}",
+        "name": "trash.accounts.purge",
+        "action": "App/Modules/Ledger/Http/Controllers/TrashController@purgeAccount",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/settings/trash/categories/{id}/restore",
+        "name": "trash.categories.restore",
+        "action": "App/Modules/Ledger/Http/Controllers/TrashController@restoreCategory",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "delete",
+        "uri": "/settings/trash/categories/{id}",
+        "name": "trash.categories.purge",
+        "action": "App/Modules/Ledger/Http/Controllers/TrashController@purgeCategory",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/settings/preferences",
+        "name": "preferences.edit",
+        "action": "App/Modules/Identity/Http/Controllers/PreferenceController@edit",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "patch",
+        "uri": "/settings/preferences",
+        "name": "preferences.update",
+        "action": "App/Modules/Identity/Http/Controllers/PreferenceController@update",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/settings/export",
+        "name": "data-export.index",
+        "action": "closure",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/register",
+        "name": "register",
+        "action": "App/Modules/Identity/Http/Controllers/Auth/RegisteredUserController@create",
+        "middleware": [
+            "guest"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/register",
+        "action": "App/Modules/Identity/Http/Controllers/Auth/RegisteredUserController@store",
+        "middleware": [
+            "guest"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/login",
+        "name": "login",
+        "action": "App/Modules/Identity/Http/Controllers/Auth/AuthenticatedSessionController@create",
+        "middleware": [
+            "guest"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/login",
+        "action": "App/Modules/Identity/Http/Controllers/Auth/AuthenticatedSessionController@store",
+        "middleware": [
+            "guest"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/forgot-password",
+        "name": "password.request",
+        "action": "App/Modules/Identity/Http/Controllers/Auth/PasswordResetLinkController@create",
+        "middleware": [
+            "guest"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/forgot-password",
+        "name": "password.email",
+        "action": "App/Modules/Identity/Http/Controllers/Auth/PasswordResetLinkController@store",
+        "middleware": [
+            "guest"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/reset-password/{token}",
+        "name": "password.reset",
+        "action": "App/Modules/Identity/Http/Controllers/Auth/NewPasswordController@create",
+        "middleware": [
+            "guest"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/reset-password",
+        "name": "password.store",
+        "action": "App/Modules/Identity/Http/Controllers/Auth/NewPasswordController@store",
+        "middleware": [
+            "guest"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/verify-email",
+        "name": "verification.notice",
+        "action": "App/Modules/Identity/Http/Controllers/Auth/EmailVerificationPromptController@__invoke",
+        "middleware": [
+            "auth"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/verify-email/{id}/{hash}",
+        "name": "verification.verify",
+        "action": "App/Modules/Identity/Http/Controllers/Auth/VerifyEmailController@__invoke",
+        "middleware": [
+            "auth",
+            "signed",
+            "throttle:6,1"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/email/verification-notification",
+        "name": "verification.send",
+        "action": "App/Modules/Identity/Http/Controllers/Auth/EmailVerificationNotificationController@store",
+        "middleware": [
+            "auth",
+            "throttle:6,1"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/confirm-password",
+        "name": "password.confirm",
+        "action": "App/Modules/Identity/Http/Controllers/Auth/ConfirmablePasswordController@show",
+        "middleware": [
+            "auth"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/confirm-password",
+        "action": "App/Modules/Identity/Http/Controllers/Auth/ConfirmablePasswordController@store",
+        "middleware": [
+            "auth"
+        ]
+    },
+    {
+        "method": "put",
+        "uri": "/password",
+        "name": "password.update",
+        "action": "App/Modules/Identity/Http/Controllers/Auth/PasswordController@update",
+        "middleware": [
+            "auth"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/logout",
+        "name": "logout",
+        "action": "App/Modules/Identity/Http/Controllers/Auth/AuthenticatedSessionController@destroy",
+        "middleware": [
+            "auth"
+        ]
+    }
+]

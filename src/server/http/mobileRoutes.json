@@ -1,0 +1,42 @@
+[
+    {
+        "method": "get",
+        "uri": "/settings/export/backup",
+        "name": "data-export.backup",
+        "action": "Mobile/DataExportController@backup",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "get",
+        "uri": "/settings/export/transactions",
+        "name": "data-export.transactions",
+        "action": "Mobile/DataExportController@transactions",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/settings/export/restore",
+        "name": "data-export.restore",
+        "action": "Mobile/DataExportController@restore",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    },
+    {
+        "method": "post",
+        "uri": "/settings/export/sample",
+        "name": "data-export.sample",
+        "action": "Mobile/DataExportController@sample",
+        "middleware": [
+            "auth",
+            "verified"
+        ]
+    }
+]
